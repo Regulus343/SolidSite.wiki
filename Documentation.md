@@ -20,11 +20,11 @@ To install SolidSite, make sure "regulus/solid-site" has been added to Laravel 4
 
 Then run `php composer.phar update` from the command line. Composer will install the SolidSite package. Now, all you have to do is register the service provider and set up SolidSite's alias in `app/config/app.php`. Add this to the `providers` array:
 
-	'Aquanode\SolidSite\SolidSiteServiceProvider',
+	'Regulus\SolidSite\SolidSiteServiceProvider',
 
 And add this to the `aliases` array:
 
-	'Site' => 'Aquanode\SolidSite\SolidSite',
+	'Site' => 'Regulus\SolidSite\SolidSite',
 
 You may use 'SolidSite', or another alias, but 'Site' is recommended for the sake of simplicity. SolidSite is now ready to go.
 
@@ -82,11 +82,11 @@ SolidSite has a few methods for the purpose of highlighting menu items (adding a
 				</li>
 			</ul>
 		</li>
-		<li<?php echo Site::selectBy('section', 'FAQ'); ?>><a href="#">FAQ</a></li>
-		<li<?php echo Site::selectBy('section', 'Contact'); ?>><a href="#">Contact</a></li>
+		<li<?php echo Site::selectBy('section', 'FAQ', false, 'active'); ?>><a href="#">FAQ</a></li>
+		<li class="some-class<?php echo Site::selectBy('section', 'Contact', true); ?>"><a href="#">Contact</a></li>
 	</ul>
 
-If successful, a class will be added to the menu list item. The default class is "selected", but this can be adjusted in the config file.
+If successful, a class will be added to the menu list item. The default class is "selected", but this can be adjusted in the config file or as the fourth argument in the `selectBy()` and `selectByMulti()` methods. The third class is a boolean that denotes whether the returned markup should be the entire class declaration or if it should just return the name of the class (with a preceding space) in case you want to add the class to an existing class declaration in your HTML.
 
 <a name="asset-urls"></a>
 ## Asset URLs
